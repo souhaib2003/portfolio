@@ -24,6 +24,18 @@ const myprojects = [
     live: "https://darimmo-demo.vercel.app/",
     github: "",
   },
+  
+
+  {
+  id: 3,
+  title: "Varttex",
+  category: "React",
+  image: "./Varttex.png",
+  description:
+    "Corporate website for Varttex, a Moroccan digital agency offering ERP and Odoo solutions for businesses.",
+  live: "https://varttex.com",
+  github: "",
+},
 ];
 
 const Main = () => {

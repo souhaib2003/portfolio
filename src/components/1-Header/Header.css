@@ -30,13 +30,16 @@ header ul li a {
   opacity: 0.9;
   font-size: 0.88rem;
   font-weight: 500;
+  white-space: nowrap;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
   transition: 0.2s ease;
 }
 
 header ul li a:hover {
   color: var(--blue);
   opacity: 1;
-  font-size: 0.9rem;
+  border-bottom-color: var(--blue);
 }
 
 /* ================================
@@ -70,7 +73,7 @@ header button.mode {
 header .icon-menu:hover,
 header button.mode:hover {
   color: var(--title);
-  border: 1px solid rgba(244, 165, 96);
+  border: 1px solid rgb(244, 165, 96);
 }
 
 /* ================================
@@ -106,17 +109,9 @@ header .fixed {
 }
 
 @keyframes mymove {
-  0% {
-    scale: 0;
-  }
-
-  60% {
-    scale: 1.2;
-  }
-
-  100% {
-    scale: 1;
-  }
+  0% { scale: 0; }
+  60% { scale: 1.2; }
+  100% { scale: 1; }
 }
 
 header .fixed ul.modal {
@@ -151,6 +146,7 @@ header .fixed ul.modal li:last-child {
 
 header .fixed ul.modal li a {
   font-size: 1rem;
+  border-bottom: none;
 }
 
 /* ================================
@@ -189,10 +185,7 @@ header .fixed ul.modal li a {
     display: none;
   }
 
-  header button.menu {
-    display: flex;
-  }
-
+  header button.menu,
   header button.mode {
     display: flex;
   }
@@ -203,10 +196,6 @@ header .fixed ul.modal li a {
 ================================ */
 
 @media (max-width: 400px) {
-  header.flex {
-    padding: 0;
-  }
-
   header .icon-menu,
   header button.mode {
     width: 2.2rem;

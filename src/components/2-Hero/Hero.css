@@ -73,3 +73,54 @@ section.hero .all-icons .icon:hover{
  .animation {
     display: none;
   }}
+  @media (max-width: 1250px) {
+  .animation {
+    display: none;
+  }
+}
+  /*===================================
+   Buttons
+  ==================================*/
+section.hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+section.hero .btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+section.hero .btn-primary {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--primary);
+}
+
+section.hero .btn-secondary {
+  background-color: var(--bgHeader);
+  color: var(--title);
+}
+
+section.hero .btn:hover {
+  transform: translateY(-2px);
+}
+
+section.hero .btn-secondary:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+section.hero .btn:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}

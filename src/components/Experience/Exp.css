@@ -1,0 +1,27 @@
+.exp h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  color: var(--title);
+  margin-bottom: 24px;
+}
+
+.exp h2:not(:first-child) { margin-top: 48px; }
+.exp h2 span { color: var(--blue); }
+
+.exp-row {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.exp h3 { color: var(--title); font-size: 1.15rem; }
+.exp strong { display: block; margin: 4px 0; color: var(--title); font-size: 0.95rem; }
+.exp p { color: var(--subtitle); font-size: 0.95rem; line-height: 1.65; }
+.exp .exp-date { font-family: monospace; font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .exp-row { grid-template-columns: 1fr; gap: 6px; }
+}

@@ -1,7 +1,14 @@
-
-// @ts-ignore
+// @ts-nocheck
 import "./Header.css";
 import React, { useEffect, useState } from "react";
+
+const links = [
+  ["#about", "About"],
+  ["#skills", "Skills"],
+  ["#experience", "Experience"],
+  ["#projects", "Projects"],
+  ["#contact", "Contact"],
+];
 
 function Header() {
   const [showModal, setShowModal] = useState(false);
@@ -12,30 +19,16 @@ function Header() {
   );
 
   useEffect(() => {
-    if (theme === "light") {
-      document.body.classList.remove("dark");
-      document.body.classList.add("light");
-    } else {
-      document.body.classList.remove("light");
-      document.body.classList.add("dark");
-    }
-
+    document.body.classList.remove("dark", "light");
+    document.body.classList.add(theme);
     localStorage.setItem("curentMode", theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === "dark" ? "light" : "dark"
-    );
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   };
 
-  const closeModal = () => {
-    setShowModal(false);
-  };
-
-  const openModal = () => {
-    setShowModal(true);
-  };
+  const closeModal = () => setShowModal(false);
 
   return (
     <header className="flex">
@@ -43,7 +36,7 @@ function Header() {
       {/* Mobile menu */}
       <button
         className="menu icon-menu flex"
-        onClick={openModal}
+        onClick={() => setShowModal(true)}
         aria-label="Open menu"
       />
 
@@ -52,19 +45,11 @@ function Header() {
       {/* Desktop Navigation */}
       <nav>
         <ul className="flex">
-
-          <li>
-            <a href="#about">About</a>
-          </li>
-
-          <li>
-            <a href="#projects">Projects</a>
-          </li>
-
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
-
+          {links.map(([href, label]) => (
+            <li key={href}>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
         </ul>
       </nav>
 
@@ -74,19 +59,13 @@ function Header() {
         className="mode flex"
         aria-label="Toggle theme"
       >
-        {theme === "dark" ? (
-          <span className="icon-moon-o"></span>
-        ) : (
-          <span className="icon-sun"></span>
-        )}
+        <span className={theme === "dark" ? "icon-moon-o" : "icon-sun"}></span>
       </button>
 
       {/* Mobile Modal */}
       {showModal && (
         <div className="fixed">
-
           <ul className="modal">
-
             <li>
               <button
                 className="icon-close"
@@ -94,27 +73,12 @@ function Header() {
                 aria-label="Close menu"
               />
             </li>
-
-            <li>
-              <a href="#about" onClick={closeModal}>
-                About
-              </a>
-            </li>
-
-            <li>
-              <a href="#projects" onClick={closeModal}>
-                Projects
-              </a>
-            </li>
-
-            <li>
-              <a href="#contact" onClick={closeModal}>
-                Contact
-              </a>
-            </li>
-
+            {links.map(([href, label]) => (
+              <li key={href}>
+                <a href={href} onClick={closeModal}>{label}</a>
+              </li>
+            ))}
           </ul>
-
         </div>
       )}
 
@@ -123,4 +87,3 @@ function Header() {
 }
 
 export default Header;
-

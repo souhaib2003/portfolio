@@ -1,0 +1,39 @@
+.skills h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: var(--title);
+  margin-bottom: 32px;
+}
+
+.skills h2 span { color: var(--blue); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 40px;
+  row-gap: 32px;
+}
+
+.skills-col {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.skills-col h3 {
+  color: var(--title);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.skills-col p {
+  color: var(--subtitle);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 800px) {
+  .skills-grid { grid-template-columns: 1fr; }
+}
